@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirapekkho Swartho</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      transition: background-color 0.5s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    nav button {
+      padding: 0.25rem 0.75rem;
+      margin: 0.25rem;
+      border: none;
+      border-radius: 0.25rem;
+      color: white;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+    main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem;
+    }
+    main h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    main p {
+      margin-bottom: 1.5rem;
+      font-size: 1.125rem;
+    }
+    main button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      color: white;
+    }
+    footer {
+      padding: 1rem;
+      text-align: center;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1> নিরপেক্ষ স্বার্থ / Nirapekkho Swartho</h1>
+    <nav id="themeButtons"></nav>
+  </header>
+
+  <main>
+    <h2 id="heroTitle">Welcome to নিরপেক্ষ স্বার্থ / Nirapekkho Swartho</h2>
+    <p id="heroText">A Voluntary Organization for Humanity & Peace</p>
+    <button id="joinButton">Join Us</button>
+  </main>
+
+  <footer id="footer">
+    © 2025 Nirapekkho Swartho. All Rights Reserved.
+  </footer>
+
+  <script>
+    const themes = {
+      theme1: { primary: "#1E3A8A", secondary: "#3B82F6", accent: "#60A5FA", background: "#E0F2FE" },
+      theme2: { primary: "#14532D", secondary: "#22C55E", accent: "#4ADE80", background: "#D1FAE5" },
+      theme3: { primary: "#B91C1C", secondary: "#EF4444", accent: "#F87171", background: "#FEE2E2" },
+      theme4: { primary: "#0F172A", secondary: "#334155", accent: "#2563EB", background: "#DCFCE7" },
+      theme5: { primary: "#6D28D9", secondary: "#7C3AED", accent: "#A78BFA", background: "#EDE9FE" },
+      theme6: { primary: "#065F46", secondary: "#10B981", accent: "#34D399", background: "#DCFCE7" },
+      theme7: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#F5D0FE" },
+      theme8: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme9: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme10: { primary: "#064E3B", secondary: "#16A34A", accent: "#4ADE80", background: "#D1FAE5" },
+      theme11: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme12: { primary: "#6B21A8", secondary: "#8B5CF6", accent: "#A78BFA", background: "#EDE9FE" },
+      theme13: { primary: "#881337", secondary: "#BE185D", accent: "#EC4899", background: "#FCE7F3" },
+      theme14: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme15: { primary: "#1E40AF", secondary: "#3B82F6", accent: "#60A5FA", background: "#EFF6FF" },
+      theme16: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme17: { primary: "#064E3B", secondary: "#047857", accent: "#22C55E", background: "#DCFCE7" },
+      theme18: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme19: { primary: "#831843", secondary: "#A21CAF", accent: "#C084FC", background: "#F5D0FE" },
+      theme20: { primary: "#0F172A", secondary: "#1E293B", accent: "#3B82F6", background: "#E0F2FE" },
+      theme21: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme22: { primary: "#1E3A8A", secondary: "#3B82F6", accent: "#60A5FA", background: "#E0F2FE" },
+      theme23: { primary: "#6D28D9", secondary: "#7C3AED", accent: "#A78BFA", background: "#EDE9FE" },
+      theme24: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme25: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme26: { primary: "#065F46", secondary: "#10B981", accent: "#34D399", background: "#DCFCE7" },
+      theme27: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme28: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme29: { primary: "#064E3B", secondary: "#047857", accent: "#22C55E", background: "#DCFCE7" },
+      theme30: { primary: "#881337", secondary: "#BE185D", accent: "#EC4899", background: "#FCE7F3" },
+      theme31: { primary: "#6B21A8", secondary: "#8B5CF6", accent: "#A78BFA", background: "#EDE9FE" },
+      theme32: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme33: { primary: "#1E40AF", secondary: "#3B82F6", accent: "#60A5FA", background: "#EFF6FF" },
+      theme34: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme35: { primary: "#064E3B", secondary: "#16A34A", accent: "#4ADE80", background: "#DCFCE7" },
+      theme36: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme37: { primary: "#831843", secondary: "#A21CAF", accent: "#C084FC", background: "#F5D0FE" },
+      theme38: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme39: { primary: "#0F172A", secondary: "#1E293B", accent: "#3B82F6", background: "#E0F2FE" },
+      theme40: { primary: "#6D28D9", secondary: "#7C3AED", accent: "#A78BFA", background: "#EDE9FE" },
+      theme41: { primary: "#064E3B", secondary: "#10B981", accent: "#22C55E", background: "#DCFCE7" },
+      theme42: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme43: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme44: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme45: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme46: { primary: "#1E3A8A", secondary: "#3B82F6", accent: "#60A5FA", background: "#E0F2FE" },
+      theme47: { primary: "#064E3B", secondary: "#16A34A", accent: "#34D399", background: "#DCFCE7" },
+      theme48: { primary: "#6B21A8", secondary: "#9333EA", accent: "#A78BFA", background: "#EDE9FE" },
+      theme49: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme50: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme51: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme52: { primary: "#831843", secondary: "#A21CAF", accent: "#E879F9", background: "#F5D0FE" },
+      theme53: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme54: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme55: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme56: { primary: "#6D28D9", secondary: "#7C3AED", accent: "#A78BFA", background: "#EDE9FE" },
+      theme57: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme58: { primary: "#1E40AF", secondary: "#3B82F6", accent: "#60A5FA", background: "#EFF6FF" },
+      theme59: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme60: { primary: "#064E3B", secondary: "#10B981", accent: "#4ADE80", background: "#DCFCE7" },
+      theme61: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme62: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme63: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme64: { primary: "#0F172A", secondary: "#1E293B", accent: "#3B82F6", background: "#E0F2FE" },
+      theme65: { primary: "#6B21A8", secondary: "#8B5CF6", accent: "#A78BFA", background: "#EDE9FE" },
+      theme66: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme67: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme68: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme69: { primary: "#1E3A8A", secondary: "#3B82F6", accent: "#60A5FA", background: "#E0F2FE" },
+      theme70: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme71: { primary: "#064E3B", secondary: "#16A34A", accent: "#4ADE80", background: "#DCFCE7" },
+      theme72: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme73: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme74: { primary: "#6B21A8", secondary: "#9333EA", accent: "#A78BFA", background: "#EDE9FE" },
+      theme75: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme76: { primary: "#1E40AF", secondary: "#3B82F6", accent: "#60A5FA", background: "#EFF6FF" },
+      theme77: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme78: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme79: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme80: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme81: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" },
+      theme82: { primary: "#0F172A", secondary: "#1E293B", accent: "#3B82F6", background: "#E0F2FE" },
+      theme83: { primary: "#6B21A8", secondary: "#8B5CF6", accent: "#A78BFA", background: "#EDE9FE" },
+      theme84: { primary: "#064E3B", secondary: "#10B981", accent: "#34D399", background: "#DCFCE7" },
+      theme85: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme86: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme87: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme88: { primary: "#1E3A8A", secondary: "#3B82F6", accent: "#60A5FA", background: "#E0F2FE" },
+      theme89: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme90: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme91: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme92: { primary: "#581C87", secondary: "#7E22CE", accent: "#C084FC", background: "#F3E8FF" },
+      theme93: { primary: "#6B21A8", secondary: "#9333EA", accent: "#A78BFA", background: "#EDE9FE" },
+      theme94: { primary: "#0F172A", secondary: "#1E293B", accent: "#64748B", background: "#F8FAFC" },
+      theme95: { primary: "#1E40AF", secondary: "#3B82F6", accent: "#60A5FA", background: "#EFF6FF" },
+      theme96: { primary: "#0D3B66", secondary: "#145DA0", accent: "#1E6091", background: "#DCEEFB" },
+      theme97: { primary: "#064E3B", secondary: "#16A34A", accent: "#22C55E", background: "#DCFCE7" },
+      theme98: { primary: "#312E81", secondary: "#4338CA", accent: "#6366F1", background: "#EEF2FF" },
+      theme99: { primary: "#831843", secondary: "#C026D3", accent: "#E879F9", background: "#FDE7FE" },
+      theme100: { primary: "#1F2937", secondary: "#4B5563", accent: "#60A5FA", background: "#F3F4F6" }
+    };
+
+    const themeKeys = Object.keys(themes);
+    let currentTheme = themeKeys[0];
+
+    const header = document.getElementById("header");
+    const footer = document.getElementById("footer");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroText = document.getElementById("heroText");
+    const joinButton = document.getElementById("joinButton");
+    const themeButtonsContainer = document.getElementById("themeButtons");
+
+    function applyTheme(themeKey) {
+      const colors = themes[themeKey];
+      currentTheme = themeKey;
+
+      document.body.style.backgroundColor = colors.background;
+      header.style.backgroundColor = colors.primary;
+      footer.style.backgroundColor = colors.primary;
+      header.style.color = "white";
+      footer.style.color = "white";
+      heroTitle.style.color = colors.primary;
+      heroText.style.color = colors.accent;
+      joinButton.style.backgroundColor = colors.secondary;
+
+      Array.from(themeButtonsContainer.children).forEach(button => {
+        if(button.dataset.key === themeKey){
+          button.style.backgroundColor = colors.accent;
+        } else {
+          button.style.backgroundColor = colors.secondary;
+        }
+      });
+    }
+
+    themeKeys.forEach(key => {
+      const btn = document.createElement("button");
+      btn.innerText = key;
+      btn.dataset.key = key;
+      btn.addEventListener("click", () => applyTheme(key));
+      themeButtonsContainer.appendChild(btn);
+    });
+
+    applyTheme(currentTheme);
+  </script>
+</body>
+</html>
